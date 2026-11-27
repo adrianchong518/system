@@ -14,7 +14,7 @@ config.color_scheme = 'Catppuccin Mocha'
 
 config.font = wezterm.font_with_fallback {
   {
-    family = 'Iosevka Nerd Font',
+    family = 'Iosevka Term Nerd Font',
     harfbuzz_features = { 'calt=0', 'dlig=1' },
   },
   'Symbols Nerd Font',
