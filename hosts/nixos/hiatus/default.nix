@@ -48,6 +48,7 @@ with lib;
   networking.firewall.checkReversePath = "loose";
 
   programs.mosh.enable = true;
+  programs.mosh.package = pkgs.my.mosh;
 
   networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
 
