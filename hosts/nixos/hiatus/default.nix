@@ -66,8 +66,10 @@ with lib;
     distrobox
     winboat
 
-    chatgpt
-    codex
+    llm-agents.chatgpt
+    llm-agents.codex
+    llm-agents.orca
+    bubblewrap
 
     typst
     texliveFull
@@ -77,6 +79,7 @@ with lib;
   networking.firewall.allowedTCPPorts = [ 7236 7250 ];
   networking.firewall.allowedUDPPorts = [ 7236 5353 ];
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-gnome ];
+  services.gnome.at-spi2-core.enable = true; # XXX: Orca
 
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = options.programs.nix-ld.libraries.default ++ (with pkgs; [

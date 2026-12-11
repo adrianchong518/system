@@ -40,7 +40,10 @@ with lib;
 
     my.stm32cubemx
 
-    (chatgpt.override { codex = null; })
+    llm-agents.chatgpt
+    llm-agents.codex
+    llm-agents.orca
+    bubblewrap
 
     typst
     texliveFull
@@ -48,6 +51,7 @@ with lib;
   ];
 
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-gnome ];
+  services.gnome.at-spi2-core.enable = true; # XXX: Orca
 
   i18n.inputMethod = {
     type = "fcitx5";
