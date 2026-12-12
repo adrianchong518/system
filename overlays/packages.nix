@@ -1,6 +1,6 @@
 { flake, inputs, lib, ... }:
 
-(final: prev: rec {
-  my = flake.packages."${prev.system}";
-  # libinput = my.libinput;
+(final: prev: {
+  my = flake.packages."${final.stdenv.hostPlatform.system}";
+  llm-agents = inputs.llm-agents.packages."${final.stdenv.hostPlatform.system}";
 })
