@@ -33,22 +33,29 @@ with lib;
   programs.mosh.enable = true;
   programs.mosh.package = pkgs.my.mosh;
 
-  packages = with pkgs; [
-    bitwarden-cli
+  packages = with pkgs;
+    let
+      t3code = llm-agents.t3code.override {
+        providerPackages = [ llm-agents.codex ];
+      };
+    in
+    [
+      bitwarden-cli
 
-    distrobox
+      distrobox
 
-    my.stm32cubemx
+      my.stm32cubemx
 
-    llm-agents.chatgpt
-    llm-agents.codex
-    llm-agents.orca
-    bubblewrap
+      (chatgpt.override { codex = null; })
+      t3code.out
+      t3code.desktop
+      llm-agents.codex
+      bubblewrap
 
-    typst
-    texliveFull
-    elan
-  ];
+      typst
+      texliveFull
+      elan
+    ];
 
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-gnome ];
   services.gnome.at-spi2-core.enable = true; # XXX: Orca

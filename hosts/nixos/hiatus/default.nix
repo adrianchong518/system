@@ -52,29 +52,36 @@ with lib;
 
   networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
 
-  packages = with pkgs; [
-    bitwarden-cli
+  packages = with pkgs;
+    let
+      t3code = llm-agents.t3code.override {
+        providerPackages = [ llm-agents.codex ];
+      };
+    in
+    [
+      bitwarden-cli
 
-    prismlauncher
+      prismlauncher
 
-    my.stm32cubemx
+      my.stm32cubemx
 
-    simple-scan
+      simple-scan
 
-    devenv
+      devenv
 
-    distrobox
-    winboat
+      distrobox
+      winboat
 
-    llm-agents.chatgpt
-    llm-agents.codex
-    llm-agents.orca
-    bubblewrap
+      llm-agents.chatgpt
+      llm-agents.codex
+      t3code.out
+      t3code.desktop
+      bubblewrap
 
-    typst
-    texliveFull
-    elan
-  ];
+      typst
+      texliveFull
+      elan
+    ];
 
   networking.firewall.allowedTCPPorts = [ 7236 7250 ];
   networking.firewall.allowedUDPPorts = [ 7236 5353 ];
