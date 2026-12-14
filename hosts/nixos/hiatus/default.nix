@@ -55,7 +55,10 @@ with lib;
   packages = with pkgs;
     let
       t3code = llm-agents.t3code.override {
-        providerPackages = [ llm-agents.codex ];
+        providerPackages = [
+          llm-agents.codex
+          tailscale
+        ];
       };
     in
     [
