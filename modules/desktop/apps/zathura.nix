@@ -13,8 +13,8 @@ in {
       enable = true;
       options = {
         selection-clipboard = "clipboard";
-        scroll-step = "200";
-        scroll-hstep = "200";
+        scroll-step = "20";
+        scroll-hstep = "20";
       };
 
       extraConfig = mkAfter ''
