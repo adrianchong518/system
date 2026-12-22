@@ -49,6 +49,7 @@ vim.cmd.set [[errorformat^=%-Gg%\\?make:\ ***\ [%f:%l:%m]]
 
 vim.filetype.add {
   extension = {
+    mls = 'mlscript',
     repos = 'yaml',
   },
 }

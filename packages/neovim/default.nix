@@ -1,6 +1,7 @@
 { pkgs, inputs, ... }:
 let
   mkNeovimConfig = pkgs.callPackage ../mkNeovimConfig.nix { };
+  mlscriptGrammar = pkgs.callPackage ../tree-sitter-mlscript.nix { };
 in
 mkNeovimConfig {
   appName = "nvim-new";
@@ -26,6 +27,7 @@ mkNeovimConfig {
 
   plugins = with pkgs.vimPlugins; [
     nvim-treesitter.withAllGrammars
+    (pkgs.neovimUtils.grammarToPlugin mlscriptGrammar)
     nvim-lspconfig
     none-ls-nvim
 
